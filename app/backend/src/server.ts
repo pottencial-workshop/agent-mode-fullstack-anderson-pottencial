@@ -36,10 +36,12 @@ app.get('/', (_req: Request, res: Response) => {
   });
 });
 
-// Iniciar servidor
-app.listen(PORT, () => {
-  console.log(`🚀 Servidor rodando na porta ${PORT}`);
-  console.log(`📍 Acesse: http://localhost:${PORT}`);
-});
+// Iniciar servidor apenas se este arquivo for executado diretamente
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Servidor rodando na porta ${PORT}`);
+    console.log(`📍 Acesse: http://localhost:${PORT}`);
+  });
+}
 
 export default app;
